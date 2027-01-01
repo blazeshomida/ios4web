@@ -17,7 +17,11 @@ function getRuntimePlugins(mode: string) {
     return [] satisfies PluginOption[];
   }
 
-  return [tanstackStart(), nitro()] satisfies PluginOption[];
+  return [
+    // Colocated tests are not file routes.
+    tanstackStart({ router: { routeFileIgnorePattern: "\\.test\\.[jt]sx?$" } }),
+    nitro(),
+  ] satisfies PluginOption[];
 }
 
 export function getPlugins(mode: string) {
