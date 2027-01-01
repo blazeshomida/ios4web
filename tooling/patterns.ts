@@ -1,5 +1,5 @@
 // Generated files are derived from source files. They can be committed for
-// starter/template convenience, but tools should not format, lint, or use them as
+// checkout convenience, but tools should not format, lint, or use them as
 // independent task cache inputs.
 export const generatedPatterns = ["src/routeTree.gen.ts"];
 

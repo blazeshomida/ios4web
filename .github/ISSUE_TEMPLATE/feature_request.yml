@@ -1,5 +1,5 @@
 name: Feature Request
-description: Propose a new capability, app template layer, or workflow improvement.
+description: Propose a new capability, component or documentation feature, or workflow improvement.
 title: "feat: "
 body:
   - type: textarea
@@ -16,7 +16,7 @@ body:
     attributes:
       label: Proposal
       description: What should change?
-      placeholder: Describe the desired behavior or template addition.
+      placeholder: Describe the desired behavior or component or documentation change.
     validations:
       required: true
 
@@ -26,8 +26,8 @@ body:
       label: Scope
       description: What files, routes, tooling, or workflows are likely affected?
       placeholder: |
-        - `packages/library`
-        - `playgrounds/vanilla`
+        - `src/components/ui`
+        - `src/routes`
         - `.github/workflows/ready.yml`
     validations:
       required: false
