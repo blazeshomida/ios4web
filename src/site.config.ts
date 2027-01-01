@@ -2,20 +2,18 @@ export interface SiteConfig {
   name: string;
   title: string;
   description: string;
-  url: string;
-  image: string;
+  url?: string;
+  image?: string;
   type: "website" | "article";
 }
 
-export const siteConfig = {
-  name: "vp-react-start",
-  title: "vp-react-start",
-  description: "A React app starter built with Vite+, TanStack Start, and TypeScript.",
-  url: "https://example.com",
-  image: "/og-image.png",
+export const siteConfig: SiteConfig = {
+  name: "ios4web",
+  title: "ios4web",
+  description: "An iOS-inspired web component playground and documentation site.",
   type: "website",
-} satisfies SiteConfig;
+};
 
-export function absoluteUrl(path = "/") {
-  return new URL(path, siteConfig.url).toString();
+export function absoluteUrl(path = "/"): string | undefined {
+  return siteConfig.url ? new URL(path, siteConfig.url).toString() : undefined;
 }

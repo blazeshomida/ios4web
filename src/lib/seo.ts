@@ -42,7 +42,8 @@ export function seo(options: SeoOptions = {}): SeoDescriptor {
   const title = getTitle(options.title);
   const description = options.description ?? siteConfig.description;
   const url = absoluteUrl(options.path);
-  const imageUrl = absoluteUrl(options.image ?? siteConfig.image);
+  const image = options.image ?? siteConfig.image;
+  const imageUrl = image ? absoluteUrl(image) : undefined;
   const type = options.type ?? siteConfig.type;
 
   return {
@@ -51,19 +52,19 @@ export function seo(options: SeoOptions = {}): SeoDescriptor {
       { name: "description", content: description },
 
       { property: "og:type", content: type },
-      { property: "og:url", content: url },
+      url ? { property: "og:url", content: url } : undefined,
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:image", content: imageUrl },
+      imageUrl ? { property: "og:image", content: imageUrl } : undefined,
 
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: imageUrl ? "summary_large_image" : "summary" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: imageUrl },
+      imageUrl ? { name: "twitter:image", content: imageUrl } : undefined,
 
       options.noIndex ? { name: "robots", content: "noindex,nofollow" } : undefined,
     ]),
 
-    links: [{ rel: "canonical", href: url }],
+    links: url ? [{ rel: "canonical", href: url }] : [],
   };
 }
